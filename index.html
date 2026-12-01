@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adapt or Die</title>
+<meta name="description" content="It is not the strongest of the species that survives, nor the most intelligent. It is the one that is most adaptable to change.">
+<meta property="og:title" content="Adapt or Die">
+<meta property="og:image" content="assets/icon.png">
+<link rel="icon" href="assets/icon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+@font-face { font-family: "Fraunces"; src: url(assets/fonts/fraunces.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url(assets/fonts/fraunces-italic.woff2) format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "DM Mono"; src: url(assets/fonts/dmmono.woff2) format("woff2"); font-display: swap; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #000; color: #ededed; -webkit-font-smoothing: antialiased; }
+body { min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .07; mix-blend-mode: screen; }
+.glow { position: fixed; left: 50%; top: 50%; width: 900px; height: 900px; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(255,255,255,.05), transparent 60%); pointer-events: none; animation: breathe 7s ease-in-out infinite; }
+@keyframes breathe { 50% { opacity: .35; transform: translate(-50%, -50%) scale(1.08); } }
+header { display: flex; justify-content: center; padding: 34px 20px 0; position: relative; z-index: 2; }
+header img { height: 92px; filter: drop-shadow(0 0 18px rgba(255,255,255,.12)); opacity: 0; animation: in 1.4s .2s ease forwards; }
+main { display: grid; place-items: center; padding: 20px 24px; position: relative; z-index: 2; }
+figure { margin: 0; max-width: 860px; text-align: center; }
+blockquote { margin: 0; font: 300 clamp(26px, 3.6vw, 46px)/1.38 Fraunces; letter-spacing: -.01em; color: #d9d9d9; }
+blockquote span { opacity: 0; display: inline; animation: in 1.2s ease forwards; }
+blockquote em { font-style: italic; font-weight: 500; color: #fff; }
+figcaption { margin-top: 44px; font: 400 13px "DM Mono"; letter-spacing: .38em; text-transform: uppercase; color: #6b6b6b; opacity: 0; animation: in 1.4s 3.4s ease forwards; }
+footer { display: flex; justify-content: center; gap: 12px; padding: 0 20px 34px; position: relative; z-index: 2; opacity: 0; animation: in 1.4s 4s ease forwards; }
+footer button, footer a { display: inline-flex; align-items: center; gap: 10px; height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid #222; background: #0a0a0a; color: #9a9a9a; font: 400 12px "DM Mono"; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: .2s; }
+footer button:hover, footer a:hover { color: #fff; border-color: #444; }
+footer b { color: #fff; font-weight: 400; }
+footer [hidden] { display: none; }
+@keyframes in { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01s !important; animation-delay: 0s !important; } }
+@media (max-width: 600px) { header img { height: 70px; } figcaption { margin-top: 32px; font-size: 11px; } footer { flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+<canvas id="n"></canvas><div class="glow"></div>
+<header><img src="assets/logo.png" alt="Adapt or Die"></header>
+<main><figure>
+  <blockquote id="q">“It is not the strongest of the species that survives, nor the most intelligent that survives. It is the one that is most <em>adaptable to change.</em>”</blockquote>
+  <figcaption>— Charles Darwin</figcaption>
+</figure></main>
+<footer><button id="ca"><b>CA</b><span id="caTxt">Soon</span></button><a id="x" href="#" target="_blank" rel="noopener" hidden>X</a></footer>
+<script src="config.js"></script>
+<script>
+const C = window.AOD_CONFIG || {};
+// reveal the quote phrase by phrase
+const q = document.getElementById("q");
+const parts = q.innerHTML.split(/(?<=[,.]) (?![^<]*<\/em>)/);
+q.innerHTML = parts.map((p, i) => `<span style="animation-delay:${.6 + i * .7}s">${p}</span>`).join(" ");
+// CA + X
+const ca = (C.CA || "").trim();
+if (ca) document.getElementById("caTxt").textContent = ca.slice(0, 4) + "…" + ca.slice(-4);
+document.getElementById("ca").onclick = async (e) => { if (!ca) return; try { await navigator.clipboard.writeText(ca); e.currentTarget.querySelector("#caTxt").textContent = "Copied"; setTimeout(() => document.getElementById("caTxt").textContent = ca.slice(0, 4) + "…" + ca.slice(-4), 1500); } catch (_) {} };
+if (C.X_URL) { const x = document.getElementById("x"); x.href = C.X_URL; x.hidden = false; }
+// film grain
+const cv = document.getElementById("n"), g = cv.getContext("2d"); let id;
+function size() { cv.width = innerWidth / 2; cv.height = innerHeight / 2; id = g.createImageData(cv.width, cv.height); }
+size(); addEventListener("resize", size);
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+(function loop() { const d = id.data; for (let i = 0; i < d.length; i += 4) { const v = Math.random() * 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; } g.putImageData(id, 0, 0); if (!still) setTimeout(() => requestAnimationFrame(loop), 70); })();
+</script>
+</body>
+</html>
