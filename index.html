@@ -32,12 +32,20 @@ footer button, footer a { display: inline-flex; align-items: center; gap: 10px; 
 footer button:hover, footer a:hover { color: #fff; border-color: #444; }
 footer b { color: #fff; font-weight: 400; }
 footer [hidden] { display: none; }
+#gate { position: fixed; inset: 0; z-index: 10; background: #000; display: grid; place-items: center; cursor: pointer; transition: opacity 1.2s ease; }
+#gate div { text-align: center; }
+#gate img { height: 120px; display: block; margin: 0 auto 38px; filter: drop-shadow(0 0 18px rgba(255,255,255,.12)); }
+#gate span { font: 400 14px "DM Mono"; letter-spacing: .5em; text-transform: uppercase; color: #bdbdbd; padding: 16px 30px 16px 38px; border: 1px solid #333; border-radius: 999px; animation: pulse 2.4s ease-in-out infinite; }
+#gate.gone { opacity: 0; pointer-events: none; }
+@keyframes pulse { 50% { color: #fff; border-color: #777; } }
+body:not(.entered) header img, body:not(.entered) blockquote span, body:not(.entered) figcaption, body:not(.entered) footer { animation-play-state: paused; }
 @keyframes in { to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01s !important; animation-delay: 0s !important; } }
 @media (max-width: 600px) { header img { height: 70px; } figcaption { margin-top: 32px; font-size: 11px; } footer { flex-wrap: wrap; } }
 </style>
 </head>
 <body>
+<div id="gate"><div><img src="assets/logo.png" alt=""><span>Enter</span></div></div>
 <canvas id="n"></canvas><div class="glow"></div>
 <header><img src="assets/logo.png" alt="Adapt or Die"></header>
 <main><figure>
@@ -81,6 +89,7 @@ document.getElementById("ca").onclick = async (e) => { if (!ca) return; try { aw
     if (!started) { wanted = !wanted; txt.textContent = wanted ? "Sound off" : "Sound on"; if (wanted) start(); return; }
     on = !on; if (on) { ctx.resume(); fade(1, .8); txt.textContent = "Sound off"; } else { fade(0, .5); txt.textContent = "Sound on"; }
   });
+  document.getElementById("gate").addEventListener("click", () => { document.getElementById("gate").classList.add("gone"); document.body.classList.add("entered"); if (wanted) start(); });
   document.addEventListener("visibilitychange", () => { if (!ctx) return; document.hidden ? ctx.suspend() : (on && ctx.resume()); });
 })();
 // film grain
