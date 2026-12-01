@@ -27,8 +27,8 @@ blockquote { margin: 0; font: 300 clamp(26px, 3.6vw, 46px)/1.38 Fraunces; letter
 blockquote span { opacity: 0; display: inline; animation: in 1.2s ease forwards; }
 blockquote em { font-style: italic; font-weight: 500; color: #fff; }
 figcaption { margin-top: 44px; font: 400 13px "DM Mono"; letter-spacing: .38em; text-transform: uppercase; color: #6b6b6b; opacity: 0; animation: in 1.4s 3.4s ease forwards; }
-footer { display: flex; justify-content: center; gap: 12px; padding: 0 20px 34px; position: relative; z-index: 2; opacity: 0; animation: in 1.4s 4s ease forwards; }
-footer button, footer a { display: inline-flex; align-items: center; gap: 10px; height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid #222; background: #0a0a0a; color: #9a9a9a; font: 400 12px "DM Mono"; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: .2s; }
+footer { display: flex; justify-content: center; gap: 14px; padding: 0 20px 40px; position: relative; z-index: 2; opacity: 0; animation: in 1.4s 4s ease forwards; }
+footer button, footer a { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px; border-radius: 999px; border: 1px solid #3a3a3a; background: #111; color: #e6e6e6; font: 400 14px "DM Mono"; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: .2s; }
 footer button:hover, footer a:hover { color: #fff; border-color: #444; }
 footer b { color: #fff; font-weight: 400; }
 footer [hidden] { display: none; }
@@ -44,8 +44,8 @@ footer [hidden] { display: none; }
   <blockquote id="q">“It is not the strongest of the species that survives, nor the most intelligent that survives. It is the one that is most <em>adaptable to change.</em>”</blockquote>
   <figcaption>— Charles Darwin</figcaption>
 </figure></main>
-<footer><button id="snd" aria-label="Sound"><b id="sndIco">♪</b><span id="sndTxt">Tap for sound</span></button><button id="ca"><b>CA</b><span id="caTxt">Soon</span></button><a id="x" href="#" target="_blank" rel="noopener" aria-label="X" style="padding:0;width:42px;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg></a></footer>
-<script src="config.js"></script>
+<footer><button id="snd" aria-label="Sound"><b id="sndIco">♪</b><span id="sndTxt">Tap for sound</span></button><button id="ca"><b>CA</b><span id="caTxt">Soon</span></button><a id="x" href="#" target="_blank" rel="noopener" aria-label="X" style="padding:0;width:52px;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg></a></footer>
+<script src="config.js?v=4"></script>
 <script>
 const C = window.AOD_CONFIG || {};
 // reveal the quote phrase by phrase
